@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Plush Intentions – Technician Onboarding</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg-dark: #050509;
+      --bg-card: #111018;
+      --rose-gold: #f3b6a8;
+      --rose-gold-soft: #f7c9bd;
+      --text-main: #f7f5fb;
+      --text-muted: #b3a9c4;
+      --border-subtle: #2a2535;
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.6);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #1a1018 0, #050509 55%, #020106 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 32px 16px 48px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1200px;
+      background: radial-gradient(circle at top right, rgba(243, 182, 168, 0.12) 0, transparent 55%),
+                  radial-gradient(circle at bottom left, rgba(243, 182, 168, 0.18) 0, transparent 60%),
+                  #050509;
+      border-radius: 32px;
+      box-shadow: var(--shadow-soft);
+      padding: 28px 28px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Lotus-like metallic swirls (corners) */
+    .page::before,
+    .page::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(18px);
+      opacity: 0.9;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .page::before {
+      width: 420px;
+      height: 420px;
+      top: -160px;
+      right: -120px;
+      background: conic-gradient(
+        from 210deg,
+        rgba(243, 182, 168, 0.0) 0deg,
+        rgba(243, 182, 168, 0.35) 60deg,
+        rgba(247, 201, 189, 0.9) 120deg,
+        rgba(243, 182, 168, 0.4) 180deg,
+        rgba(243, 182, 168, 0.0) 260deg
+      );
+    }
+
+    .page::after {
+      width: 520px;
+      height: 520px;
+      bottom: -220px;
+      left: -160px;
+      background: conic-gradient(
+        from 40deg,
+        rgba(243, 182, 168, 0.0) 0deg,
+        rgba(243, 182, 168, 0.3) 80deg,
+        rgba(247, 201, 189, 0.85) 150deg,
+        rgba(243, 182, 168, 0.35) 210deg,
+        rgba(243, 182, 168, 0.0) 300deg
+      );
+    }
+
+    .page-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, #ffffff, #f3b6a8 40%, #8b4a4a 100%);
+      box-shadow: 0 0 18px rgba(243, 182, 168, 0.7);
+    }
+
+    .brand-text {
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 13px;
+      color: var(--rose-gold-soft);
+    }
+
+    .header-cta {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-outline {
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(243, 182, 168, 0.45);
+      padding: 7px 14px;
+      font-size: 12px;
+      color: var(--rose-gold-soft);
+      background: rgba(5, 5, 9, 0.7);
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      transition: all 0.18s ease-out;
+    }
+
+    .btn-outline:hover {
+      background: rgba(243, 182, 168, 0.08);
+      border-color: rgba(243, 182, 168, 0.8);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+      gap: 26px;
+      margin-bottom: 28px;
+      align-items: stretch;
+    }
+
+    .hero-media {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: radial-gradient(circle at top left, #1b1320 0, #050509 55%);
+      border: 1px solid rgba(243, 182, 168, 0.18);
+      box-shadow: var(--shadow-soft);
+      min-height: 260px;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0.96;
+    }
+
+    .hero-media-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at bottom left, rgba(5, 5, 9, 0.0) 0, rgba(5, 5, 9, 0.7) 60%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, rgba(17, 16, 24, 0.96), rgba(9, 8, 16, 0.98));
+      border: 1px solid rgba(243, 182, 168, 0.22);
+      padding: 22px 22px 20px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .hero-kicker {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose-gold-soft);
+      opacity: 0.9;
+    }
+
+    .hero-title {
+      font-size: 26px;
+      line-height: 1.25;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-top: 4px;
+      margin-bottom: 8px;
+    }
+
+    .hero-title span {
+      color: var(--rose-gold-soft);
+    }
+
+    .hero-body {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 360px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      border-radius: var(--radius-pill);
+      border: none;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #1a0f12;
+      background: linear-gradient(135deg, #f7c9bd, #f3b6a8);
+      box-shadow: 0 10px 26px rgba(243, 182, 168, 0.55);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.14s ease-out, box-shadow 0.14s ease-out, filter 0.14s ease-out;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 32px rgba(243, 182, 168, 0.7);
+      filter: brightness(1.03);
+    }
+
+    .btn-primary span.icon {
+      font-size: 15px;
+    }
+
+    .hero-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      opacity: 0.9;
+    }
+
+    /* TOOLS SECTION */
+    .section {
+      margin-bottom: 26px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      max-width: 420px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, #1a141f 0, #0b0911 55%);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      padding: 12px 12px 13px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-label {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(243, 182, 168, 0.8);
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .card-body {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .card-cta {
+      margin-top: 4px;
+    }
+
+    .btn-ghost {
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(243, 182, 168, 0.35);
+      padding: 6px 11px;
+      font-size: 11px;
+      color: var(--rose-gold-soft);
+      background: rgba(5, 5, 9, 0.7);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease-out;
+      text-decoration: none;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(243, 182, 168, 0.08);
+      border-color: rgba(243, 182, 168, 0.7);
+    }
+
+    /* STEPS SECTION */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .step {
+      border-radius: var(--radius-md);
+      border: 1px dashed rgba(243, 182, 168, 0.35);
+      background: rgba(5, 5, 9, 0.7);
+      padding: 12px 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .step-number {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(243, 182, 168, 0.8);
+    }
+
+    .step-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .step-body {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* PARTNER LOGOS */
+    .partners {
+      border-radius: 20px;
+      border: 1px solid rgba(243, 182, 168, 0.3);
+      background: radial-gradient(circle at top, rgba(243, 182, 168, 0.16) 0, rgba(5, 5, 9, 0.95) 55%);
+      padding: 12px 16px 10px;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .partners-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .partners-title {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(243, 182, 168, 0.9);
+    }
+
+    .partners-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      font-size: 13px;
+      color: rgba(243, 182, 168, 0.9);
+    }
+
+    .partner {
+      opacity: 0.9;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    footer {
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    footer .footer-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        border-radius: 20px;
+        padding: 18px 16px 22px;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .cards {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .steps {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="page-inner">
+      <header>
+        <div class="brand">
+          <div class="brand-mark"></div>
+          <div class="brand-text">Plush Intentions · Field Ops</div>
+        </div>
+       
+       
+      </header>
+
+      <main>
+        <!-- HERO -->
+        <section class="hero">
+          <div class="hero-media">
+            <!-- Replace src with the generated onboarding image path -->
+            <img src="/welcome.png" alt="Plush Intentions Field Team Onboarding" />
+            <div class="hero-media-overlay"></div>
+          </div>
+
+          <div class="hero-content">
+            <div>
+              <div class="hero-kicker">Welcome to the field team</div>
+              <h1 class="hero-title">
+                Welcome to <span>Plush Intentions</span> Field Team
+              </h1>
+              <p class="hero-body">
+                We’re excited to have you on board. This is your launchpad for getting set up, geared up, and ready to deliver plush‑level experiences on every visit.
+              </p>
+            </div>
+
+            <div>
+              <div class="hero-actions">
+               
+            
+                <a href="index1.html" class="btn-primary" id="onboard-button">
+                  <span class="icon">⟶</span>
+                  <span>Start Onboarding</span>
+                </a>
+
+                <a href="https://plushintentions.pro" 
+                 class="glow-btn" 
+                 target="_blank">
+                 Browse Starter Tools
+                </a>
+
+              </div>
+              <p class="hero-note">
+                Your profile, training, tools, and first assignments all live here in one plush, unified workspace.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- TOOLS & GEAR -->
+        <section class="section" id="tools">
+          <div class="section-header">
+            <div class="section-title">Start Strong With Plush‑Approved Tools & Gear</div>
+            <div class="section-subtitle">
+              Everything you need for your first week in the field — curated, bundled, and shipped directly to your door.
+            </div>
+          </div>
+
+          <div class="cards">
+            <article class="card">
+              <div class="card-label">Kit · Core</div>
+              <h3 class="card-title">Pro Installer Toolkit</h3>
+              <p class="card-body">
+                Essential hand tools, low‑voltage gear, and daily‑carry items for camera installs, data runs, and quick service calls.
+              </p>
+              <div class="card-cta">
+                <a href="#" class="btn-ghost">Shop Starter Tools</a>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-label">Apparel</div>
+              <h3 class="card-title">Workwear Essentials</h3>
+              <p class="card-body">
+                Plush‑branded polos, durable pants, gloves, and safety glasses designed for long days on ladders and in racks.
+              </p>
+              <div class="card-cta">
+                <a href="#" class="btn-ghost">View Work Outfits</a>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-label">Testing</div>
+              <h3 class="card-title">Cable Testers & Meters</h3>
+              <p class="card-body">
+                PoE testers, tone & probe, and fiber tools to validate every Cat6 and fiber run before you close a ticket.
+              </p>
+              <div class="card-cta">
+                <a href="#" class="btn-ghost">Explore Test Gear</a>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-label">Cable</div>
+              <h3 class="card-title">Cable Management Kit</h3>
+              <p class="card-body">
+                Ties, labels, and organizers to keep racks plush, clean, and client‑ready — every time you open a door.
+              </p>
+              <div class="card-cta">
+                <a href="#" class="btn-ghost">Organize Your Loadout</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ONBOARDING STEPS -->
+        <section class="section">
+          <div class="section-header">
+            <div class="section-title">Your Plush Onboarding Path</div>
+            <div class="section-subtitle">
+              Follow these steps to go from new technician to fully active Plush Intentions field partner.
+            </div>
+          </div>
+
+          <div class="steps">
+            <div class="step">
+              <div class="step-number">Step 01</div>
+              <div class="step-title">Create Your Technician Profile</div>
+              <div class="step-body">
+                Confirm your contact details, service regions, and skills so we can route the right work your way.
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">Step 02</div>
+              <div class="step-title">Complete Core Training</div>
+              <div class="step-body">
+                Walk through Plush standards for installs, service visits, and client communication in short, focused modules.
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">Step 03</div>
+              <div class="step-title">Order Tools & Workwear</div>
+              <div class="step-body">
+                Choose your starter kits and outfits so you arrive on‑site equipped, branded, and ready to work.
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">Step 04</div>
+              <div class="step-title">Claim Your First Plush Visit</div>
+              <div class="step-body">
+                Once approved, you’ll see eligible jobs in your area and can start claiming visits from your dashboard.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PARTNERS -->
+        <section class="partners">
+          <div class="partners-header">
+            <div class="partners-title">Trusted technology & tooling partners</div>
+          </div>
+          <div class="partners-strip">
+            <span class="partner">Tech-Americas</span>
+            <span class="partner">Pelco</span>
+            <span class="partner">Motorola Solutions Incorporated</span>
+            <span class="partner">Avigilon</span>
+            <span class="partner">Ohio Care Company</span>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div>© Plush Intentions LLC · Field Service Network</div>
+        <div class="footer-actions">
+          <span>Need help with onboarding?</span>
+          <button class="btn-outline">Contact Support</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
